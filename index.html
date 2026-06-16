@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Message Sign-Up — Sarek Autowerke</title>
+<meta name="description" content="Opt in to receive service updates, appointment reminders, and account notifications by text message from Sarek Autowerke.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12161B;
+    --graphite:#1C232B;
+    --steel:#2B3540;
+    --line:#323D49;
+    --fog:#EAEDF0;
+    --muted:#9AA6B2;
+    --paper:#FFFFFF;
+    --amber:#E0902F;     /* instrument backlight */
+    --amber-deep:#C2761D;
+    --ok:#3F9B6D;
+    --err:#D4664E;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    color:var(--fog);
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #222b34 0%, rgba(34,43,52,0) 60%),
+      var(--ink);
+    line-height:1.55;
+    min-height:100vh;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:32px 20px 64px}
+
+  /* Header / hero */
+  header.brand{display:flex;align-items:center;gap:14px;padding:8px 0 24px}
+  .mark{
+    width:42px;height:42px;border-radius:10px;flex:0 0 auto;
+    background:linear-gradient(145deg,var(--steel),var(--graphite));
+    border:1px solid var(--line);
+    display:grid;place-items:center;
+    font-family:"Archivo",sans-serif;font-weight:700;color:var(--amber);letter-spacing:.5px;
+  }
+  .brand-name{font-family:"Archivo",sans-serif;font-weight:700;font-size:18px;letter-spacing:.3px;color:#fff}
+  .brand-sub{font-size:12.5px;color:var(--muted);margin-top:1px}
+
+  /* signature: instrument tick strip */
+  .ticks{height:10px;margin:6px 0 22px;display:flex;align-items:flex-end;gap:4px;opacity:.9}
+  .ticks i{flex:1;height:4px;background:var(--line);border-radius:2px}
+  .ticks i:nth-child(5n){height:9px}
+  .ticks i.redline{background:var(--amber)}
+
+  .hero h1{
+    font-family:"Archivo",sans-serif;font-weight:700;
+    font-size:clamp(26px,5.4vw,36px);line-height:1.12;margin:0 0 12px;color:#fff;letter-spacing:.2px;
+  }
+  .hero p.lede{font-size:16px;color:#C7CFD8;margin:0 0 8px;max-width:56ch}
+
+  .card{
+    background:linear-gradient(180deg,#212932,#1A2128);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 24px;
+    margin-top:26px;
+    box-shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 18px 40px -28px #000;
+  }
+  .card h2{font-family:"Archivo",sans-serif;font-size:15px;letter-spacing:.6px;text-transform:uppercase;color:var(--amber);margin:0 0 4px}
+  .card .what{font-size:14.5px;color:#C7CFD8;margin:0 0 20px}
+  .what ul{margin:10px 0 0;padding-left:18px;color:#AEB8C2}
+  .what li{margin:3px 0}
+
+  .field{margin-bottom:16px}
+  label.lab{display:block;font-size:13px;font-weight:600;color:var(--fog);margin-bottom:6px;letter-spacing:.2px}
+  label.lab .opt{color:var(--muted);font-weight:500}
+  input[type=text],input[type=tel],input[type=email]{
+    width:100%;padding:12px 13px;font-size:15px;font-family:inherit;color:#fff;
+    background:#161C22;border:1px solid var(--line);border-radius:10px;outline:none;transition:border-color .15s,box-shadow .15s;
+  }
+  input::placeholder{color:#5F6B77}
+  input:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(224,144,47,.18)}
+
+  .consent{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:10px;background:#161C22;margin-bottom:12px}
+  .consent input[type=checkbox]{margin-top:3px;width:18px;height:18px;flex:0 0 auto;accent-color:var(--amber);cursor:pointer}
+  .consent label{font-size:13px;color:#BDC6D0;line-height:1.5}
+  .consent.req label strong{color:#fff}
+  a{color:var(--amber);text-decoration:none;border-bottom:1px solid rgba(224,144,47,.4)}
+  a:hover{border-bottom-color:var(--amber)}
+
+  .fineprint{font-size:12px;color:var(--muted);margin:14px 0 20px;line-height:1.5}
+  .fineprint strong{color:#C7CFD8;font-weight:600}
+
+  button.submit{
+    width:100%;padding:14px 18px;font-family:"Archivo",sans-serif;font-size:15px;font-weight:700;letter-spacing:.4px;
+    color:#1A1206;background:linear-gradient(180deg,var(--amber),var(--amber-deep));
+    border:none;border-radius:11px;cursor:pointer;transition:transform .06s ease, filter .15s;
+  }
+  button.submit:hover{filter:brightness(1.05)}
+  button.submit:active{transform:translateY(1px)}
+  button.submit:focus-visible{outline:3px solid rgba(224,144,47,.5);outline-offset:2px}
+
+  .err-msg{color:var(--err);font-size:12.5px;margin-top:6px;display:none}
+  .field.invalid input{border-color:var(--err)}
+  .field.invalid .err-msg{display:block}
+
+  /* success state */
+  .done{display:none;text-align:center;padding:8px 4px}
+  .done .check{width:54px;height:54px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:rgba(63,155,109,.15);border:1px solid rgba(63,155,109,.5)}
+  .done .check svg{width:26px;height:26px;stroke:var(--ok)}
+  .done h3{font-family:"Archivo",sans-serif;color:#fff;margin:0 0 8px;font-size:20px}
+  .done p{color:#BDC6D0;font-size:14.5px;margin:0 auto;max-width:46ch}
+
+  footer{margin-top:30px;border-top:1px solid var(--line);padding-top:18px;font-size:12.5px;color:var(--muted)}
+  footer .biz{color:#C7CFD8;font-weight:600;font-family:"Archivo",sans-serif}
+  footer a{color:var(--muted);border-bottom-color:rgba(154,166,178,.35)}
+  footer .links{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 16px}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="brand">
+    <div class="mark">SA</div>
+    <div>
+      <div class="brand-name">Sarek Autowerke</div>
+      <div class="brand-sub">BMW · MINI · Land Rover Specialist — Glen Allen, VA</div>
+    </div>
+  </header>
+
+  <div class="ticks" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="redline"></i><i class="redline"></i><i class="redline"></i>
+  </div>
+
+  <section class="hero">
+    <h1>Get service updates by text</h1>
+    <p class="lede">Sign up to receive appointment reminders, repair status, estimates, and account notifications from Sarek Autowerke — right on your phone.</p>
+  </section>
+
+  <form class="card" id="optinForm" novalidate>
+    <h2>Text Message Sign-Up</h2>
+    <div class="what">
+      By opting in, you may receive messages such as:
+      <ul>
+        <li>Appointment reminders and scheduling</li>
+        <li>Repair and service status updates</li>
+        <li>Estimates, quotes, and invoice notifications</li>
+        <li>Payment confirmations and secure payment links</li>
+      </ul>
+    </div>
+
+    <div class="field" id="f-name">
+      <label class="lab" for="name">Full name</label>
+      <input type="text" id="name" name="name" autocomplete="name" placeholder="Jane Doe" required>
+      <div class="err-msg">Please enter your name.</div>
+    </div>
+
+    <div class="field" id="f-phone">
+      <label class="lab" for="phone">Mobile phone number</label>
+      <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="(804) 555-0123" required>
+      <div class="err-msg">Please enter a valid mobile number.</div>
+    </div>
+
+    <div class="field" id="f-email">
+      <label class="lab" for="email">Email <span class="opt">(optional)</span></label>
+      <input type="email" id="email" name="email" autocomplete="email" placeholder="you@email.com">
+      <div class="err-msg">Please enter a valid email or leave this blank.</div>
+    </div>
+
+    <div class="field" id="f-vehicle">
+      <label class="lab" for="vehicle">Vehicle <span class="opt">(optional — year / make / model)</span></label>
+      <input type="text" id="vehicle" name="vehicle" placeholder="2019 BMW M2">
+    </div>
+
+    <div class="consent req" id="f-consent">
+      <input type="checkbox" id="consent" name="consent">
+      <label for="consent"><strong>Yes, text me service &amp; account updates.</strong> By checking this box and providing my mobile number, I consent to receive recurring automated text messages (appointment reminders, service and repair status, estimates, and payment notifications) from Sarek Autowerke at the number provided, sent using an automatic telephone dialing system. Consent is not a condition of any purchase. Message and data rates may apply. Message frequency varies. Reply STOP to opt out or HELP for help.</label>
+    </div>
+    <div class="err-msg" id="consent-err" style="margin:-6px 0 12px;">You must check this box to receive text messages.</div>
+
+    <div class="consent" id="f-promo">
+      <input type="checkbox" id="promo" name="promo">
+      <label for="promo">Optional: also send me occasional promotions and special offers from Sarek Autowerke by text. (You can join the service updates above without checking this.)</label>
+    </div>
+
+    <p class="fineprint">
+      <strong>Reply STOP to unsubscribe at any time. Reply HELP for help.</strong>
+      Message and data rates may apply. Message frequency varies. Mobile opt-in information is never shared with third parties for their marketing. See our
+      <a href="https://docs.google.com/document/d/1_uDr7280lIgXePTbs6A6ADR7Tp1qsXiO-t8dcqVdA2Y/edit?usp=sharing" target="_blank" rel="noopener">Privacy Policy</a> and
+      <a href="https://docs.google.com/document/d/16F5PrbTvA1T4hm38MMSdw3hIzOh5h2X8XWUnASKVX40/edit?usp=sharing" target="_blank" rel="noopener">SMS Terms &amp; Conditions</a>.
+    </p>
+
+    <button type="submit" class="submit">Sign me up for text updates</button>
+  </form>
+
+  <div class="card done" id="done">
+    <div class="check" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+    </div>
+    <h3>You're signed up</h3>
+    <p>Thanks — you'll start receiving text updates from Sarek Autowerke at the number you provided. Reply <strong>STOP</strong> at any time to unsubscribe, or <strong>HELP</strong> for help.</p>
+  </div>
+
+  <footer>
+    <span class="biz">Sarek Autowerke Inc.</span> · 8611 Telegraph Rd, Glen Allen, VA 23060 · (804) 266-2699 · <a href="mailto:sarek.auto@gmail.com">sarek.auto@gmail.com</a>
+    <div class="links">
+      <a href="https://sarekautowerke.com" target="_blank" rel="noopener">sarekautowerke.com</a>
+      <a href="https://docs.google.com/document/d/1_uDr7280lIgXePTbs6A6ADR7Tp1qsXiO-t8dcqVdA2Y/edit?usp=sharing" target="_blank" rel="noopener">Privacy Policy</a>
+      <a href="https://docs.google.com/document/d/16F5PrbTvA1T4hm38MMSdw3hIzOh5h2X8XWUnASKVX40/edit?usp=sharing" target="_blank" rel="noopener">SMS Terms &amp; Conditions</a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var form = document.getElementById('optinForm');
+  function setInvalid(id, bad){ document.getElementById(id).classList.toggle('invalid', bad); }
+  function digits(s){ return (s||'').replace(/\D/g,''); }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var ok = true;
+    var name = document.getElementById('name').value.trim();
+    setInvalid('f-name', !name); if(!name) ok=false;
+
+    var phoneOk = digits(document.getElementById('phone').value).length >= 10;
+    setInvalid('f-phone', !phoneOk); if(!phoneOk) ok=false;
+
+    var emailVal = document.getElementById('email').value.trim();
+    var emailOk = emailVal === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+    setInvalid('f-email', !emailOk); if(!emailOk) ok=false;
+
+    var consent = document.getElementById('consent').checked;
+    document.getElementById('consent-err').style.display = consent ? 'none':'block';
+    if(!consent) ok=false;
+
+    if(!ok){
+      var firstBad = form.querySelector('.invalid input') || (!consent ? document.getElementById('consent') : null);
+      if(firstBad) firstBad.focus();
+      return;
+    }
+
+    // No data is stored client-side. In production, post to your CRM/SMS provider here.
+    form.style.display='none';
+    var done = document.getElementById('done');
+    done.style.display='block';
+    done.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
